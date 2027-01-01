@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Julius &amp; Justine — 04.08.27</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #FAF8F6;
+    --card: #FFFFFF;
+    --lavender: #D0C3F1;
+    --lavender-soft: #F1ECFA;
+    --plum: #702963;
+    --violet-dark: #4B1D52;
+    --charcoal: #3B322C;
+    --cream: #F3E5AB;
+    --text: #3B322C;
+    --muted: #5C524B;
+    --shadow: 0 12px 32px rgba(112, 41, 99, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 100px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+  }
+
+  /* FULL-SIZE CLICKABLE HERO BANNER (FADES ON SCROLL) */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #FFFFFF;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 1;
+    transition: opacity 0.2s linear;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    transform: translateZ(0);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(59, 44, 52, 0.35) 0%,
+      rgba(59, 44, 52, 0.22) 45%,
+      rgba(59, 44, 52, 0.62) 100%
+    );
+    z-index: 1;
+  }
+
+  .top-nav {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .logo-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    background: #FFFFFF;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(46px, 12vw, 66px);
+    line-height: 1.05;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 92px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(59, 50, 44, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* CARDS & TYPOGRAPHY */
+  .section { padding-top: 26px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--lavender);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 36px;
+    color: var(--plum);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .eyebrow-dark {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: #1F1A1D;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  /* WELCOME CARD */
+  .welcome-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .sprig-wrap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* COUNTDOWN */
+  .countdown-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .count-item {
+    position: relative;
+    padding: 4px 2px;
+  }
+
+  .count-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: var(--lavender);
+  }
+
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(32px, 8vw, 42px);
+    color: var(--plum);
+    line-height: 1;
+  }
+
+  .count-lbl {
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* DETAILS */
+  .date-pill {
+    display: inline-block;
+    background: var(--lavender-soft);
+    color: var(--plum);
+    border: 1px solid var(--lavender);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    margin: 6px 0 20px;
+  }
+
+  .venue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 420px) {
+    .venue-grid { grid-template-columns: 1fr; }
+  }
+
+  .venue-card {
+    background: #FFFFFF;
+    border: 1px solid var(--lavender);
+    border-radius: 20px;
+    padding: 18px 12px;
+    box-shadow: 0 6px 20px rgba(112, 41, 99, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .venue-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 8px;
+  }
+
+  .venue-img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #FAF8F6;
+    margin-bottom: 6px;
+  }
+
+  .venue-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.2;
+    margin: 6px 0 6px;
+  }
+
+  .venue-address {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .btn-outline-pill {
+    display: inline-block;
+    border: 1px solid var(--plum);
+    color: var(--plum);
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline-pill:hover {
+    background: var(--plum);
+    color: #FFFFFF;
+  }
+
+  /* ATTIRE GRID (NO SWATCHES) */
+  .attire-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 400px) {
+    .attire-grid { grid-template-columns: 1fr; }
+  }
+
+  .attire-card {
+    background: #FFFFFF;
+    border: 1px solid var(--lavender);
+    border-radius: 18px;
+    padding: 14px 12px;
+    box-shadow: 0 6px 18px rgba(112, 41, 99, 0.04);
+    text-align: center;
+  }
+
+  .attire-card.full {
+    grid-column: 1 / -1;
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .attire-img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #FAF8F6;
+    margin-bottom: 10px;
+  }
+
+  .attire-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--plum);
+    margin-bottom: 6px;
+  }
+
+  .attire-note {
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .attire-note p + p {
+    margin-top: 6px;
+  }
+
+  /* ENTOURAGE SECTION */
+  .entourage-block {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #ECE5F5;
+  }
+
+  .entourage-block:first-of-type {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: none;
+  }
+
+  .entourage-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--plum);
+    margin-bottom: 12px;
+  }
+
+  .entourage-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #8A5A82;
+    margin-bottom: 5px;
+  }
+
+  .entourage-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .entourage-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+  }
+
+  .entourage-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 6px;
+  }
+
+  @media (max-width: 400px) {
+    .entourage-3col { grid-template-columns: 1fr; }
+  }
+
+  .ps-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #F1ECFA;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+
+  .ps-pair:last-child { border-bottom: none; }
+
+  /* EMBEDDED RSVP STYLES */
+  .rsvp-label {
+    font-weight: 600;
+    margin-top: 8px;
+    display: block;
+    font-size: 10.5px;
+    color: var(--plum);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .rsvp-search-container { position: relative; width: 100%; }
+
+  .rsvp-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 6px;
+    border: 1px solid var(--lavender);
+    border-radius: 12px;
+    font-size: 13px;
+    background: #FDFBFF;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    outline: none;
+  }
+
+  .rsvp-input:focus {
+    border-color: var(--plum);
+    box-shadow: 0 0 0 3px rgba(208, 195, 241, 0.3);
+  }
+
+  #rsvpSuggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--lavender);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 170px;
+    overflow-y: auto;
+    z-index: 20;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    display: none;
+    text-align: left;
+  }
+
+  .rsvp-suggestion-item {
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 12.5px;
+    border-bottom: 1px solid #F7F3FD;
+  }
+
+  .rsvp-suggestion-item:hover {
+    background-color: var(--lavender-soft);
+    color: var(--plum);
+  }
+
+  .rsvp-details-box {
+    background: var(--lavender-soft);
+    border: 1px solid var(--lavender);
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 14px;
+    display: none;
+    text-align: center;
+  }
+
+  .rsvp-details-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--plum);
+    font-size: 24px;
+    margin: 2px 0;
+  }
+
+  .rsvp-guest-list { margin-top: 14px; display: none; text-align: left; }
+
+  .rsvp-guest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #EFE8FA;
+  }
+
+  .rsvp-guest-name { font-size: 12.5px; font-weight: 500; color: var(--text); padding-right: 10px; }
+
+  .switch { position: relative; display: inline-block; width: 54px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background-color: #d8c9bc; transition: .35s; border-radius: 34px;
+  }
+  .slider:before {
+    position: absolute; content: "😔"; font-size: 13px; line-height: 22px; text-align: center;
+    height: 22px; width: 22px; left: 2px; bottom: 2px; background-color: #FFFFFF;
+    transition: .35s; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  }
+  input:checked + .slider { background-color: #BF00FF; }
+  input:checked + .slider:before { content: "😊"; transform: translateX(28px); }
+  .toggle-label-text { font-size: 10px; color: var(--plum); display: block; text-align: right; margin-top: 3px; font-weight: 500; }
+
+  .rsvp-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--lavender);
+    text-align: center;
+  }
+  .rsvp-footer .deadline-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--plum);
+    font-weight: 600;
+    margin: 2px 0 8px;
+  }
+  .rsvp-footer p {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 4px 0;
+  }
+
+  /* BUTTONS */
+  .btn-plum {
+    display: inline-block;
+    width: 100%;
+    background: var(--plum);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .btn-plum:disabled { background: #ccc; cursor: not-allowed; }
+
+  .btn-violet {
+    display: inline-block;
+    width: 100%;
+    background: var(--violet-dark);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-soft {
+    display: inline-block;
+    width: 100%;
+    background: var(--lavender-soft);
+    color: var(--plum);
+    border: 1px solid var(--lavender);
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  /* HASHTAG PILL */
+  .hashtag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lavender-soft);
+    color: var(--plum);
+    border: 1px solid var(--lavender);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 4px 0 20px;
+  }
+
+  .mod-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  /* GALLERY */
+  .gallery-divider {
+    width: 42px;
+    height: 1px;
+    background: var(--lavender);
+    margin: 6px auto 18px;
+  }
+
+  .slider-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #EFEAF5;
+    cursor: pointer;
+  }
+
+  .slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--plum);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slider-arrow.prev { left: 10px; }
+  .slider-arrow.next { right: 10px; }
+
+  .slider-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: rgba(59, 50, 44, 0.38);
+    padding: 5px 9px;
+    border-radius: 999px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .dot.active {
+    width: 16px;
+    border-radius: 999px;
+    background: #FFFFFF;
+  }
+
+  .thumb-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 2px 6px;
+  }
+
+  .thumb {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.78;
+  }
+
+  .thumb.active { border-color: var(--plum); opacity: 1; }
+
+  .gallery-caption { font-size: 11px; color: var(--muted); margin: 8px 0 12px; }
+
+  .album-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--plum);
+    text-decoration: none;
+  }
+
+  /* FAQS */
+  .faq-list { text-align: left; margin-top: 12px; }
+  .faq-item { border-bottom: 1px solid #ECE5F5; padding: 12px 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    width: 100%; background: none; border: none; display: flex;
+    justify-content: space-between; align-items: center; text-align: left;
+    font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 600;
+    color: var(--plum); cursor: pointer; gap: 10px;
+  }
+  .faq-a { display: none; font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* STICKY 6-BUTTON BOTTOM NAV BAR WITH DETAILS SUB-MENU */
+  .nav-wrapper {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 20px);
+    max-width: 500px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .details-submenu {
+    display: none;
+    background: var(--charcoal);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 10px 26px rgba(59, 50, 44, 0.3);
+    gap: 4px;
+  }
+
+  .details-submenu.open {
+    display: flex;
+  }
+
+  .submenu-item {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+
+  .submenu-item:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--cream);
+  }
+
+  .bottom-nav {
+    width: 100%;
+    background: var(--charcoal);
+    border-radius: 999px;
+    padding: 7px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 28px rgba(59, 50, 44, 0.28);
+  }
+
+  .nav-item {
+    flex: 1; text-align: center; color: #FFFFFF; text-decoration: none;
+    font-size: 10.5px; font-weight: 500; padding: 8px 2px; border-radius: 999px;
+    border: none; background: transparent; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; white-space: nowrap;
+  }
+
+  .nav-item.seat-highlight {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* MODALS */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(75, 29, 82, 0.55);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .seat-modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--lavender);
+    border-radius: 26px;
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 22px 26px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 18px 46px rgba(48, 25, 52, 0.22);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-close {
+    position: absolute; top: 14px; right: 16px; border: none; background: none;
+    font-size: 26px; color: var(--plum); cursor: pointer; line-height: 1;
+  }
+
+  .seat-kicker {
+    font-size: 10px; font-weight: 600; letter-spacing: 2.4px;
+    text-transform: uppercase; color: #8A5A82; margin-bottom: 6px;
+  }
+
+  .seat-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 38px;
+    font-weight: 600; color: var(--plum); line-height: 1.05;
+  }
+
+  .seat-sub {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 19px; color: var(--muted); margin: 6px 0 20px;
+  }
+
+  .seat-label {
+    display: block; text-align: left; font-size: 10px; font-weight: 600;
+    letter-spacing: 1.8px; text-transform: uppercase; color: var(--plum); margin-bottom: 8px;
+  }
+
+  .seat-input {
+    width: 100%; padding: 13px 16px; border: 1px solid var(--lavender);
+    border-radius: 14px; background: #FDFBFF; font-family: 'Montserrat', sans-serif;
+    font-size: 13px; color: var(--text); outline: none;
+  }
+
+  .seat-helper { font-size: 10.5px; color: var(--muted); margin-top: 8px; text-align: left; }
+
+  .seat-suggestions {
+    margin-top: 10px; border: 1px solid var(--lavender); border-radius: 14px;
+    overflow: hidden; display: none; text-align: left;
+  }
+  .seat-suggestions.open { display: block; }
+
+  .seat-sugg-btn {
+    width: 100%; background: #FFFFFF; border: none; border-bottom: 1px solid #F1ECFA;
+    padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--text); cursor: pointer;
+  }
+  .seat-sugg-btn:last-child { border-bottom: none; }
+  .seat-sugg-btn:hover { background: var(--lavender-soft); }
+
+  .seat-result {
+    margin-top: 18px; background: #FAF8F6; border: 1px solid var(--lavender);
+    border-radius: 18px; padding: 18px 14px; display: none;
+  }
+  .seat-result.open { display: block; }
+
+  .seat-badge {
+    display: inline-block; background: var(--lavender-soft); color: var(--plum);
+    border: 1px solid var(--lavender); border-radius: 999px; padding: 7px 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 8px;
+  }
+
+  .rsvp-error-box {
+    margin-top: 12px;
+    padding: 13px 14px;
+    background: #FBF4F7;
+    border-left: 3px solid var(--plum);
+    border-radius: 8px;
+    color: var(--plum);
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .lightbox-img {
+    max-width: 92vw; max-height: 82vh; border-radius: 14px;
+    object-fit: contain; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .bottom-floral { text-align: center; margin: 28px auto 12px; opacity: 0.7; }
+</style>
+</head>
+<body>
+
+  <!-- FULL-SIZE CLICKABLE HERO BANNER (FADES AWAY ON SCROLL) -->
+  <header id="home" class="hero" onclick="openHeroLightbox()">
+    <img class="hero-bg" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Banner.jpeg" alt="Julius and Justine Engagement" />
+    <div class="hero-overlay"></div>
+    <nav class="top-nav">
+      <img class="logo-circle" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/logo.jpeg" alt="JJ Monogram" />
+    </nav>
+    <div class="hero-content">
+      <p class="hero-eyebrow">We're Getting Married</p>
+      <h1 class="hero-title">Julius &amp; Justine</h1>
+    </div>
+    <div class="scroll-hint">Scroll down ↓</div>
+  </header>
+
+  <main class="container">
+
+    <!-- WELCOME CARD -->
+    <section class="section">
+      <div class="card">
+        <p class="welcome-text">
+          We would be delighted to have you join us as we exchange our vows and celebrate the beginning of our journey together. Your presence would make our special day even more meaningful. ❤️
+        </p>
+        <div class="sprig-wrap" aria-hidden="true">
+          <svg width="78" height="24" viewBox="0 0 78 24" fill="none">
+            <path d="M2 12C22 12 56 12 76 12" stroke="#D0C3F1" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M26 12C22 6 16 5 14 5C14 9 19 12 26 12Z" fill="#E3D9F8"/>
+            <path d="M52 12C56 6 62 5 64 5C64 9 59 12 52 12Z" fill="#E3D9F8"/>
+            <circle cx="39" cy="12" r="2.8" fill="#B890A7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN TIMER -->
+    <section class="section">
+      <div class="card">
+        <p class="countdown-label">Days Left Before We Say 'I Do'</p>
+        <div class="countdown-grid">
+          <div class="count-item"><div class="count-num" id="cdDays">00</div><div class="count-lbl">Days</div></div>
+          <div class="count-item"><div class="count-num" id="cdHours">00</div><div class="count-lbl">Hours</div></div>
+          <div class="count-item"><div class="count-num" id="cdMins">00</div><div class="count-lbl">Mins</div></div>
+          <div class="count-item"><div class="count-num" id="cdSecs">00</div><div class="count-lbl">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE DETAILS (EVENT INFO) -->
+    <section id="details" class="section">
+      <div class="card">
+        <h2 class="section-heading">The Details</h2>
+        <div class="date-pill">Thursday, April 8, 2027 • 3:45 PM</div>
+
+        <div class="venue-grid">
+          <div class="venue-card">
+            <div class="venue-tag">Ceremony</div>
+            <img class="venue-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Ceremony.png" alt="Our Lady of the Abandoned Church Illustration" />
+            <div class="venue-name">Our Lady of the Abandoned Church</div>
+            <div class="venue-address">J.P. Rizal, Cor. V. Gomez St, Sta. Elena, Marikina</div>
+            <a class="btn-outline-pill" href="https://maps.app.goo.gl/a2qTzpd95UtkBFiA7" target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+
+          <div class="venue-card">
+            <div class="venue-tag">Reception</div>
+            <img class="venue-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Reception.png" alt="Secretos Royale Illustration" />
+            <div class="venue-name">Secretos Royale</div>
+            <div class="venue-address">#7 B. Santos St., Manotoc Subd., Sto. Niño, Marikina</div>
+            <a class="btn-outline-pill" href="https://maps.app.goo.gl/xNKMnxuqnN27PE7s5" target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTIRE GUIDE (SUB-SECTION OF DETAILS, NO SWATCHES) -->
+    <section id="attire" class="section">
+      <div class="card">
+        <h2 class="section-heading">Attire Guide</h2>
+        <p class="subtitle">We’d love to see you in our soft spring pastel palette.</p>
+
+        <div class="attire-grid">
+          <div class="attire-card">
+            <img class="attire-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/principal.png" alt="Principal Sponsors Attire" />
+            <div class="attire-title">Principal Sponsors</div>
+            <div class="attire-note">
+              <p><strong>Ninang:</strong> Midi, below-the-knee, long dress in shades of beige, champagne, nude, or tan.</p>
+              <p><strong>Ninong:</strong> Long-sleeved Barong Tagalog paired with black slacks and shoes.</p>
+            </div>
+          </div>
+
+          <div class="attire-card">
+            <img class="attire-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/secondary.png" alt="Secondary Sponsors Attire" />
+            <div class="attire-title">Secondary Sponsors</div>
+            <div class="attire-note">
+              <p><strong>Ladies:</strong> Maxi A-Line tulle dress.</p>
+              <p><strong>Gentlemen:</strong> Long-sleeved Barong Tagalog paired with black slacks and shoes.</p>
+            </div>
+          </div>
+
+          <div class="attire-card">
+            <img class="attire-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/maid%20of%20honor.png" alt="Maid of Honor and Best Man Attire" />
+            <div class="attire-title">Maid of Honor</div>
+            <div class="attire-note">
+              <p><strong>Ladies:</strong> Maxi A-Line tulle dress.</p>
+              <p><strong>Gentlemen:</strong> Long-sleeved Barong Tagalog paired with black slacks and shoes.</p>
+            </div>
+          </div>
+
+          <div class="attire-card">
+            <img class="attire-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/bearer.png" alt="Bearers Attire" />
+            <div class="attire-title">Bearers</div>
+            <div class="attire-note">
+              <p><strong>Bible:</strong> Purple Midi Dress</p>
+              <p><strong>Ring &amp; Coin bearer:</strong> White long sleeved and black slacks</p>
+            </div>
+          </div>
+
+          <div class="attire-card full">
+            <img class="attire-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Guest.png" alt="Guests Attire" />
+            <div class="attire-title">Guests</div>
+            <div class="attire-note" style="text-align:center;">
+              <p><strong>SEMI-CASUAL ATTIRE</strong></p>
+              <p><strong>Color:</strong> Sage Green or Powder Blue</p>
+              <p>We encourage you to dress according to our wedding colors</p>
+              <p style="font-style:italic; margin-top:6px;">(Strictly white is reserved for the bride and groom)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ENTOURAGE (SUB-SECTION OF DETAILS) -->
+    <section id="entourage" class="section">
+      <div class="card">
+        <h2 class="section-heading">The Entourage</h2>
+
+        <!-- Parents -->
+        <div class="entourage-block">
+          <div class="entourage-2col">
+            <div>
+              <div class="entourage-label">Parents of the Groom</div>
+              <div class="entourage-names">Luisito Villalva<br />Julie Villalva</div>
+            </div>
+            <div>
+              <div class="entourage-label">Parents of the Bride</div>
+              <div class="entourage-names">Bernardo Damole<br />Wilma Damole</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principal Sponsors -->
+        <div class="entourage-block">
+          <div class="entourage-subtitle">Principal Sponsors</div>
+          <div class="ps-pair"><div>Mark Anthony Asuncion</div><div>Kristie Irish Claire Asuncion</div></div>
+          <div class="ps-pair"><div>Michael Eric Esmayan</div><div>Joanna Marie Esmayan</div></div>
+          <div class="ps-pair"><div>Edilberto Fontanilla</div><div>Wilfreda Fontanilla</div></div>
+          <div class="ps-pair"><div>Venancio Maximo</div><div>Marilyn Maximo</div></div>
+          <div class="ps-pair"><div>Benjamin Penetrante Jr.</div><div>Adelaida Penetrante</div></div>
+          <div class="ps-pair"><div>Isagani Tatco Jr.</div><div>Wendy Regala Tatco</div></div>
+          <div class="ps-pair"><div>Frederico Villalva</div><div>Lisa Villalva</div></div>
+          <div class="ps-pair"><div>Menard Villarisco</div><div>Janet Villarisco</div></div>
+        </div>
+
+        <!-- Secondary Sponsors -->
+        <div class="entourage-block">
+          <div class="entourage-subtitle">Secondary Sponsors</div>
+          <div class="entourage-3col">
+            <div>
+              <div class="entourage-label">Candle</div>
+              <div class="entourage-names">Aeron Paul Angeles<br />Angela Villalva – Manuel</div>
+            </div>
+            <div>
+              <div class="entourage-label">Veil</div>
+              <div class="entourage-names">Kenrick Villalva<br />Jona-V Damole</div>
+            </div>
+            <div>
+              <div class="entourage-label">Cord</div>
+              <div class="entourage-names">Esteban Cabanes<br />Marites Cabanes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Best Man & Maid of Honor -->
+        <div class="entourage-block">
+          <div class="entourage-2col">
+            <div>
+              <div class="entourage-label">Best Man</div>
+              <div class="entourage-names">Jes Mark Rosero</div>
+            </div>
+            <div>
+              <div class="entourage-label">Maid of Honor</div>
+              <div class="entourage-names">Johana Mae Damole</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bearers -->
+        <div class="entourage-block">
+          <div class="entourage-subtitle">Bearers</div>
+          <div class="entourage-3col">
+            <div>
+              <div class="entourage-label">Coin</div>
+              <div class="entourage-names">AJ Villalva</div>
+            </div>
+            <div>
+              <div class="entourage-label">Bible</div>
+              <div class="entourage-names">Chelsea Cabanes</div>
+            </div>
+            <div>
+              <div class="entourage-label">Ring</div>
+              <div class="entourage-names">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMBEDDED RSVP SECTION -->
+    <section id="rsvp" class="section">
+      <div class="card">
+        <p class="eyebrow-dark">Confirm Attendance</p>
+        <h2 class="section-heading">RSVP</h2>
+
+        <label class="rsvp-label" for="rsvpGuestSearch">Find Your Name</label>
+        <div class="rsvp-search-container">
+          <input type="text" id="rsvpGuestSearch" class="rsvp-input" placeholder="Type at least 3 letters..." autocomplete="off" oninput="filterRsvpNames()" />
+          <div id="rsvpSuggestions"></div>
+        </div>
+        <p id="rsvpLoadingStatus" style="font-size:10.5px; color:var(--plum); margin-top:6px; text-align:left;">Loading guest list...</p>
+
+        <div id="rsvpDetailsCard" class="rsvp-details-box">
+          <p style="font-size:11px; color:var(--muted);">Your seat table is:</p>
+          <h3 id="rsvpSeatTitle">VIP Table</h3>
+          <p id="rsvpReservedText" style="font-size:10.5px; font-weight:600; color:var(--plum); text-transform:uppercase;"></p>
+        </div>
+
+        <div id="rsvpForm" class="rsvp-guest-list">
+          <p style="font-size:11px; color:var(--plum); text-align:center; margin-bottom:8px;">Toggle each name below to mark attendance.</p>
+          <div id="dynamicGuestToggles"></div>
+          <button id="rsvpSubmitBtn" class="btn-plum" onclick="sendRSVP()">Confirm Response</button>
+        </div>
+
+        <div id="rsvpMessage" style="margin-top:12px; font-size:12.5px; font-weight:500; color:var(--plum);"></div>
+
+        <div class="rsvp-footer">
+          <div style="font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--plum);">RSVP Deadline</div>
+          <div class="deadline-date">March 20, 2027</div>
+          <p>Only guests with confirmed RSVPs can be accommodated at the celebration.</p>
+          <p style="font-weight:600; letter-spacing:0.6px; text-transform:uppercase; color:var(--plum); margin-top:6px;">Strictly No Plus-Ones</p>
+        </div>
+
+        <button type="button" class="btn-soft" onclick="openSeatModal()">
+          Find My Seat
+        </button>
+      </div>
+    </section>
+
+    <!-- SNAP & SHARE / UPLOAD -->
+    <section id="upload" class="section">
+      <div class="card">
+        <p class="eyebrow-dark">Wedding Album</p>
+        <h2 class="section-heading">Snap &amp; Share</h2>
+        <p class="subtitle">
+          Your moments are part of our story. Share the love!<br />
+          Tag your photos &amp; videos using our official hashtag:
+        </p>
+
+        <button type="button" class="hashtag-pill" id="copyHashtagBtn" onclick="copyHashtag()">
+          <span>#TINadhanaParaKayJulius</span>
+          <span aria-hidden="true">⧉</span>
+        </button>
+
+        <a class="btn-violet" href="https://jujuwedding2027-maker.github.io/juju/upload.html" target="_blank" rel="noopener">
+          Upload Photos/Videos &amp; Message
+        </a>
+
+        <a class="mod-link" href="https://jujuwedding2027-maker.github.io/juju/moderator.html" target="_blank" rel="noopener">
+          Manage / Remove Uploaded Files
+        </a>
+      </div>
+    </section>
+
+    <!-- OUR MOMENTS / GALLERY -->
+    <section id="gallery" class="section">
+      <div class="card" style="background:#FAF8F6;">
+        <p class="eyebrow-dark">Our Moments</p>
+        <h2 class="section-heading">Gallery</h2>
+        <div class="gallery-divider"></div>
+
+        <div class="slider-frame" onclick="openGalleryLightbox()">
+          <img id="sliderImg" class="slider-img" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Banner.jpeg" alt="Wedding Gallery Photo" />
+          <button type="button" class="slider-arrow prev" onclick="event.stopPropagation(); moveSlide(-1)" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="slider-arrow next" onclick="event.stopPropagation(); moveSlide(1)" aria-label="Next photo">&rsaquo;</button>
+          <div id="sliderDots" class="slider-dots"></div>
+        </div>
+
+        <div id="thumbStrip" class="thumb-strip"></div>
+
+        <p class="gallery-caption">Tap any photo to view full size</p>
+
+        <a class="album-link" href="https://drive.google.com/drive/folders/1yqYJMOSA2pdlkLNNIkkyB_RDQrFLoMsH" target="_blank" rel="noopener">
+          View Full Album &#8599;
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs" class="section">
+      <div class="card">
+        <h2 class="section-heading">FAQs</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>When is the RSVP deadline?</span><span>+</span>
+            </button>
+            <div class="faq-a">Please confirm your attendance on or before March 20, 2027. Unconfirmed seats will be considered declined.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Can I bring a plus-one?</span><span>+</span>
+            </button>
+            <div class="faq-a">We kindly ask for your understanding that our venue has limited seating—only guests named on the invitation can be accommodated.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>What should we wear?</span><span>+</span>
+            </button>
+            <div class="faq-a">Please refer to the Attire Guide above! Guests are encouraged to wear semi-casual attire in Sage Green or Powder Blue (strictly white is reserved for the bride and groom).</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>What time should I arrive?</span><span>+</span>
+            </button>
+            <div class="faq-a">The ceremony begins at 3:45 PM. Please arrive 20–30 minutes early so you can settle in comfortably.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Where can I upload photos from the wedding?</span><span>+</span>
+            </button>
+            <div class="faq-a">Tap the <strong>Upload</strong> button in the Snap &amp; Share section or bottom bar to share your photos, videos, and messages with us!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-floral" aria-hidden="true">
+      <svg width="110" height="24" viewBox="0 0 110 24" fill="none">
+        <path d="M5 12H105" stroke="#D0C3F1" stroke-width="1"/>
+        <circle cx="55" cy="12" r="3.5" fill="#B890A7"/>
+        <circle cx="43" cy="12" r="2" fill="#D0C3F1"/>
+        <circle cx="67" cy="12" r="2" fill="#D0C3F1"/>
+      </svg>
+    </div>
+
+  </main>
+
+  <!-- STICKY 6-BUTTON BOTTOM NAVIGATION BAR WITH DETAILS SUB-MENU -->
+  <div class="nav-wrapper">
+    <div id="detailsSubmenu" class="details-submenu" role="menu">
+      <a class="submenu-item" href="#details" onclick="closeDetailsMenu()">Event Info</a>
+      <a class="submenu-item" href="#attire" onclick="closeDetailsMenu()">Attire</a>
+      <a class="submenu-item" href="#entourage" onclick="closeDetailsMenu()">Entourage</a>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <a class="nav-item" href="#home" onclick="closeDetailsMenu()">Home</a>
+      <button type="button" class="nav-item" onclick="toggleDetailsMenu(event)">Details ▾</button>
+      <a class="nav-item" href="#rsvp" onclick="closeDetailsMenu()">RSVP</a>
+      <button type="button" class="nav-item seat-highlight" onclick="closeDetailsMenu(); openSeatModal()">Seat</button>
+      <a class="nav-item" href="#upload" onclick="closeDetailsMenu()">Upload</a>
+      <a class="nav-item" href="#gallery" onclick="closeDetailsMenu()">Gallery</a>
+    </nav>
+  </div>
+
+  <!-- ALREADY CONFIRMED RSVP MODAL -->
+  <div id="rsvpConfirmedModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="seat-modal-card">
+      <button type="button" class="modal-close" onclick="document.getElementById('rsvpConfirmedModal').classList.remove('open')">&times;</button>
+      <h3 style="font-family:'Cormorant Garamond',serif; color:var(--plum); font-size:28px; margin-bottom:8px;">Already Confirmed</h3>
+      <p style="font-size:12.5px; color:var(--muted);">Our records show that you have already submitted your RSVP.</p>
+      <div id="rsvpConfirmedList" style="background:var(--lavender-soft); border-radius:12px; padding:12px; margin:14px 0; text-align:left; font-size:12.5px;"></div>
+      <p style="font-size:11px; color:var(--muted);">If you need to change your response, please contact Julius &amp; Justine directly.</p>
+      <button class="btn-plum" onclick="document.getElementById('rsvpConfirmedModal').classList.remove('open')">Got it</button>
+    </div>
+  </div>
+
+  <!-- FIND YOUR SEAT MODAL -->
+  <div id="seatModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="seatModalTitle">
+    <div class="seat-modal-card">
+      <button type="button" class="modal-close" onclick="closeSeatModal()" aria-label="Close modal">&times;</button>
+      <div class="seat-kicker">Julius &amp; Justine · 04.08.27</div>
+      <h2 id="seatModalTitle" class="seat-title">Find Your Seat</h2>
+      <p class="seat-sub">We’ve saved a place for you.</p>
+
+      <label class="seat-label" for="seatInput">Guest Name</label>
+      <input
+        type="text"
+        id="seatInput"
+        class="seat-input"
+        placeholder="Enter your first or last name"
+        autocomplete="off"
+      />
+      <p id="seatHelper" class="seat-helper">
+        Enter at least 6 letters of your name to begin.
+      </p>
+
+      <div id="seatSuggestions" class="seat-suggestions"></div>
+      <div id="seatResult" class="seat-result"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (FOR BANNER & GALLERY) -->
+  <div id="lightboxModal" class="modal-overlay" onclick="closeLightbox()">
+    <button type="button" class="modal-close" style="color:#FFFFFF; top:18px; right:22px; font-size:32px;" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Full size wedding photo" onclick="event.stopPropagation()" />
+  </div>
+
+<script>
+  /* ================= CONFIGURATION ================= */
+  const GALLERY_DRIVE_SCRIPT_URL = "";
+  const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqieQR8Tvlf0Kpm56DF4SxTZxIGL-Y0ttIpbMwJYgdk6xXi_R4KY7lnk_wt53ah70/exec";
+  const SEAT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzL_oMdYSJJL0FXghWfn949qjXjRayhNiK6PqkWyRsUs5lVBW1AkZnZY34DFpcbRkQ/exec";
+  const BANNER_URL = "https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Banner.jpeg";
+
+  /* ================= DETAILS SUB-MENU ================= */
+  const detailsSubmenu = document.getElementById("detailsSubmenu");
+  function toggleDetailsMenu(e) {
+    e.stopPropagation();
+    detailsSubmenu.classList.toggle("open");
+  }
+  function closeDetailsMenu() {
+    detailsSubmenu.classList.remove("open");
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-wrapper")) closeDetailsMenu();
+  });
+
+  /* ================= BANNER SCROLL FADE ================= */
+  const heroEl = document.getElementById("home");
+  window.addEventListener("scroll", () => {
+    const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.85));
+    heroEl.style.opacity = fade;
+  }, { passive: true });
+
+  function openHeroLightbox() {
+    document.getElementById("lightboxImg").src = BANNER_URL;
+    document.getElementById("lightboxModal").classList.add("open");
+  }
+
+  /* ================= COUNTDOWN ================= */
+  const weddingTime = new Date("2027-04-08T15:45:00+08:00").getTime();
+  function updateCountdown() {
+    const diff = Math.max(0, weddingTime - Date.now());
+    document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ================= COPY HASHTAG ================= */
+  function copyHashtag() {
+    navigator.clipboard?.writeText("#TINadhanaParaKayJulius");
+    const btn = document.getElementById("copyHashtagBtn");
+    const orig = btn.innerHTML;
+    btn.innerHTML = "<span>Copied! #TINadhanaParaKayJulius</span>";
+    setTimeout(() => { btn.innerHTML = orig; }, 1600);
+  }
+
+  /* ================= EMBEDDED RSVP LOGIC ================= */
+  let rsvpGuestNames = [];
+  let rsvpCurrentMembers = [];
+
+  fetch(`${RSVP_SCRIPT_URL}?action=getGuestList`)
+    .then(res => res.json())
+    .then(names => {
+      rsvpGuestNames = names || [];
+      document.getElementById("rsvpLoadingStatus").innerText = "Type at least 3 letters to search your invitation.";
+    })
+    .catch(() => {
+      document.getElementById("rsvpLoadingStatus").innerText = "Ready. Type at least 3 letters to search.";
+    });
+
+  function filterRsvpNames() {
+    const input = document.getElementById("rsvpGuestSearch");
+    const val = input.value.trim().toLowerCase();
+    const box = document.getElementById("rsvpSuggestions");
+    box.innerHTML = "";
+
+    if (val.length < 3) {
+      box.style.display = "none";
+      document.getElementById("rsvpDetailsCard").style.display = "none";
+      document.getElementById("rsvpForm").style.display = "none";
+      return;
+    }
+
+    const matches = rsvpGuestNames.filter(n => n.toLowerCase().includes(val));
+    if (matches.length > 0) {
+      box.style.display = "block";
+      matches.forEach(name => {
+        const div = document.createElement("div");
+        div.className = "rsvp-suggestion-item";
+        div.textContent = name;
+        div.onclick = () => {
+          input.value = name;
+          box.style.display = "none";
+          selectRsvpGuest(name);
+        };
+        box.appendChild(div);
+      });
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  function selectRsvpGuest(name) {
+    document.getElementById("rsvpLoadingStatus").innerText = "Fetching invitation details...";
+    fetch(`${RSVP_SCRIPT_URL}?action=getGuestDetails&name=${encodeURIComponent(name)}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("rsvpLoadingStatus").innerText = "";
+        if (!data) return;
+
+        rsvpCurrentMembers = data.members || [];
+        const count = rsvpCurrentMembers.length;
+        document.getElementById("rsvpSeatTitle").innerText = data.seat || "Reserved Table";
+        document.getElementById("rsvpReservedText").innerText = `${count} ${count > 1 ? "Seats" : "Seat"} Reserved`;
+        document.getElementById("rsvpDetailsCard").style.display = "block";
+
+        if (data.alreadyConfirmed) {
+          document.getElementById("rsvpForm").style.display = "none";
+          const list = document.getElementById("rsvpConfirmedList");
+          list.innerHTML = "";
+          rsvpCurrentMembers.forEach(m => {
+            const raw = (m.status || "").toLowerCase();
+            const ok = ["attending", "accepted", "going"].includes(raw);
+            list.innerHTML += `<div style="padding:4px 0;">${m.name} — <strong style="color:${ok ? "#2e7d32" : "#c62828"}">${ok ? "ATTENDING" : "DECLINED"}</strong></div>`;
+          });
+          document.getElementById("rsvpConfirmedModal").classList.add("open");
+        } else {
+          const container = document.getElementById("dynamicGuestToggles");
+          container.innerHTML = "";
+          rsvpCurrentMembers.forEach((m, i) => {
+            container.innerHTML += `
+              <div class="rsvp-guest-row">
+                <span class="rsvp-guest-name">${i + 1}. ${m.name}</span>
+                <div>
+                  <label class="switch">
+                    <input type="checkbox" id="rsvp_toggle_${i}" checked />
+                    <span class="slider"></span>
+                  </label>
+                  <span class="toggle-label-text" id="rsvp_text_${i}">Joyfully Accepts</span>
+                </div>
+              </div>
+            `;
+          });
+          rsvpCurrentMembers.forEach((_, i) => {
+            const cb = document.getElementById(`rsvp_toggle_${i}`);
+            const lbl = document.getElementById(`rsvp_text_${i}`);
+            cb.onchange = () => { lbl.innerText = cb.checked ? "Joyfully Accepts" : "Regretfully Declines"; };
+          });
+          document.getElementById("rsvpForm").style.display = "block";
+          document.getElementById("rsvpMessage").innerText = "";
+        }
+      });
+  }
+
+  function sendRSVP() {
+    const btn = document.getElementById("rsvpSubmitBtn");
+    btn.disabled = true;
+    btn.innerText = "Submitting...";
+
+    const payload = rsvpCurrentMembers.map((m, i) => ({
+      rowIndex: m.rowIndex,
+      status: document.getElementById(`rsvp_toggle_${i}`).checked ? "Attending" : "Declined"
+    }));
+
+    fetch(`${RSVP_SCRIPT_URL}?action=submitRSVP&responses=${encodeURIComponent(JSON.stringify(payload))}`)
+      .then(res => res.json())
+      .then(res => {
+        btn.disabled = false;
+        btn.innerText = "Confirm Response";
+        if (res.success) {
+          document.getElementById("rsvpForm").style.display = "none";
+          document.getElementById("rsvpMessage").innerText = "Thank you! Your response has been recorded.";
+        } else {
+          document.getElementById("rsvpMessage").innerText = res.message || "An error occurred.";
+        }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerText = "Confirm Response";
+        document.getElementById("rsvpMessage").innerText = "Network error. Please try again.";
+      });
+  }
+
+  /* ================= GALLERY (GOOGLE DRIVE + FALLBACK) ================= */
+  let galleryImages = [
+    BANNER_URL,
+    "https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/logo.jpeg"
+  ];
+  let currentSlide = 0;
+
+  async function loadDriveGallery() {
+    if (!GALLERY_DRIVE_SCRIPT_URL) { renderGallery(); return; }
+    try {
+      const res = await fetch(GALLERY_DRIVE_SCRIPT_URL, { cache: "no-store" });
+      const data = await res.json();
+      const list = Array.isArray(data.images) ? data.images : (Array.isArray(data.files) ? data.files : []);
+      const urls = list.map(f => f.id ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1000` : f.url).filter(Boolean);
+      if (urls.length > 0) galleryImages = urls;
+    } catch (_) {}
+    renderGallery();
+  }
+
+  function renderGallery() {
+    document.getElementById("sliderImg").src = galleryImages[currentSlide];
+    const dotsEl = document.getElementById("sliderDots");
+    const stripEl = document.getElementById("thumbStrip");
+    dotsEl.innerHTML = "";
+    stripEl.innerHTML = "";
+
+    galleryImages.forEach((src, i) => {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (i === currentSlide ? " active" : "");
+      dotsEl.appendChild(dot);
+
+      const thumb = document.createElement("img");
+      thumb.src = src;
+      thumb.alt = `Gallery thumbnail ${i + 1}`;
+      thumb.className = "thumb" + (i === currentSlide ? " active" : "");
+      thumb.onclick = () => { currentSlide = i; renderGallery(); };
+      stripEl.appendChild(thumb);
+    });
+  }
+
+  function moveSlide(step) {
+    currentSlide = (currentSlide + step + galleryImages.length) % galleryImages.length;
+    renderGallery();
+  }
+
+  function openGalleryLightbox() {
+    document.getElementById("lightboxImg").src = galleryImages[currentSlide];
+    document.getElementById("lightboxModal").classList.add("open");
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightboxModal").classList.remove("open");
+  }
+
+  loadDriveGallery();
+
+  /* ================= FIND YOUR SEAT MODAL (WITH RSVP CHECK) ================= */
+  let allGuests = [];
+  fetch(SEAT_SCRIPT_URL)
+    .then(r => r.json())
+    .then(d => {
+      if (d && Array.isArray(d.guests)) {
+        allGuests = d.guests.map(g => ({
+          name: g.name || "",
+          status: String(g.status || "").trim(),
+          seat: g.seat || "To Be Assigned",
+          groupNo: String(g.groupNo || "").trim()
+        }));
+      }
+    })
+    .catch(() => {});
+
+  const seatModal = document.getElementById("seatModal");
+  const seatInput = document.getElementById("seatInput");
+  const seatHelper = document.getElementById("seatHelper");
+  const seatSuggestions = document.getElementById("seatSuggestions");
+  const seatResult = document.getElementById("seatResult");
+
+  function openSeatModal() {
+    seatModal.classList.add("open");
+    setTimeout(() => seatInput.focus(), 100);
+  }
+
+  function closeSeatModal() {
+    seatModal.classList.remove("open");
+  }
+
+  function goToRsvpFromModal() {
+    closeSeatModal();
+    document.getElementById("rsvp").scrollIntoView({ behavior: "smooth" });
+  }
+
+  seatModal.addEventListener("click", (e) => {
+    if (e.target === seatModal) closeSeatModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeSeatModal();
+      closeLightbox();
+      closeDetailsMenu();
+      document.getElementById("rsvpConfirmedModal").classList.remove("open");
+    }
+  });
+
+  seatInput.addEventListener("input", () => {
+    const q = seatInput.value.trim().toLowerCase();
+    seatResult.classList.remove("open");
+    seatSuggestions.innerHTML = "";
+
+    if (q.length < 6) {
+      seatSuggestions.classList.remove("open");
+      seatHelper.textContent = "Enter at least 6 letters of your name to begin.";
+      return;
+    }
+
+    const matches = allGuests.filter(g => g.name.toLowerCase().includes(q));
+    if (matches.length === 0) {
+      seatSuggestions.classList.remove("open");
+      seatHelper.textContent = `No guest found matching "${seatInput.value.trim()}".`;
+      return;
+    }
+
+    seatHelper.textContent = "Tap your name below to view your seat:";
+    seatSuggestions.classList.add("open");
+
+    matches.slice(0, 8).forEach(g => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seat-sugg-btn";
+      btn.innerHTML = `<span>${g.name}</span><span style="color:#702963;font-size:10px;font-weight:600;">View →</span>`;
+      btn.onclick = () => {
+        seatSuggestions.classList.remove("open");
+        seatInput.value = g.name;
+        seatHelper.textContent = "";
+
+        const st = g.status.toLowerCase();
+        const hasRsvp = st.length > 0;
+        const declined = ["no", "declined", "not attending", "cannot attend"].includes(st);
+
+        if (!hasRsvp) {
+          seatResult.innerHTML = `
+            <div style="font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#8A5A82;">RSVP Required</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#3B322C;margin:4px 0;">${g.name}</div>
+            <div class="rsvp-error-box">
+              Unfortunately, we haven't received your RSVP yet. Please complete your RSVP first before viewing your seat assignment.
+            </div>
+            <button type="button" class="btn-plum" onclick="goToRsvpFromModal()">Go to RSVP Form</button>
+          `;
+        } else if (declined) {
+          seatResult.innerHTML = `
+            <div style="font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#8A5A82;">Hello</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#3B322C;margin:4px 0;">${g.name}</div>
+            <div class="rsvp-error-box">
+              Your RSVP is marked as unable to attend, so no seat has been reserved. Please message us if your plans have changed!
+            </div>
+          `;
+        } else {
+          seatResult.innerHTML = `
+            <div style="font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#8A5A82;">Welcome</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#3B322C;margin:4px 0;">${g.name}</div>
+            <div class="seat-badge">${g.seat}</div>
+            ${g.groupNo ? `<div style="font-size:11px;color:#5C524B;margin-top:8px;">Group ${g.groupNo}</div>` : ""}
+          `;
+        }
+        seatResult.classList.add("open");
+      };
+      seatSuggestions.appendChild(btn);
+    });
+  });
+</script>
+</body>
+</html>
