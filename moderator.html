@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderator Page - Julius & Justine</title>
+  <style>
+    :root {
+      --primary-color: #702963;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: transparent !important; /* Seamless transparent blend into Google Sites */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+    }
+
+    body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mod-card {
+      background: var(--card-bg);
+      max-width: 900px;
+      width: 100%;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .caution-box {
+      background-color: #fff3cd;
+      border-left: 5px solid #ffc107;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .caution-box h2 { margin: 0 0 10px 0; color: #856404; font-size: 18px; }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px; 
+      margin-top: 20px;
+    }
+    .gallery-card {
+      background: #faf8f5; 
+      border: 1px solid #ebdcd6;
+      border-radius: 10px; 
+      padding: 10px; 
+      position: relative;
+      display: flex; 
+      flex-direction: column; 
+      align-items: center;
+    }
+    .img-box {
+      width: 100%; 
+      height: 160px;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      background: #eee; 
+      border-radius: 6px; 
+      overflow: hidden;
+    }
+    .img-box img, .img-box video {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+    }
+    .select-chk {
+      position: absolute; top: 15px; left: 15px;
+      width: 20px; height: 20px; accent-color: #d98880; cursor: pointer;
+    }
+    .btn-delete {
+      background-color: #d98880; color: white; border: none;
+      padding: 8px; font-size: 13px; font-weight: bold;
+      border-radius: 6px; cursor: pointer; margin-top: 10px; width: 100%;
+    }
+    .btn-delete:hover { background-color: #c0392b; }
+    
+    .modal-overlay {
+      display: none; position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center; z-index: 1000;
+    }
+    .modal-box {
+      background: white; padding: 25px; border-radius: 12px;
+      text-align: center; max-width: 400px; width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mod-card">
+    <!-- Header Caution Notice -->
+    <div class="caution-box">
+      <h2>Moderator Page For: Julius & Justine</h2>
+      <p><strong>Caution:</strong> This page provides any user the ability to remove an image from JuJu website. It is intended to provide guests and the host the capability to correct an accidental upload or remove from public view any images deemed inappropriate by any user.</p>
+      <p><strong>Note:</strong> When an image is removed, it is hidden from public view on Juju. However, the file remains in the host's Google Drive and the host has the capability to re-instate images at their discretion.</p>
+      <p><strong>Instructions:</strong> Click the red trash can button on the image you would like to remove and then confirm your choice on the pop-up.</p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">Select Items to Remove</h3>
+      <button class="btn-delete" style="width:auto; padding:8px 20px;" onclick="confirmRemoveMultiple()">🗑️ Remove Selected Files</button>
+    </div>
+
+    <div id="status" style="text-align:center; margin-top:10px;">Loading gallery...</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- ARE YOU SURE POPUP MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <h3 style="margin-top:0; color:#c0392b;">Confirm Removal</h3>
+      <p id="confirmMsg">Are you sure you want to remove the selected item(s)?</p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+        <button onclick="executeRemoval()" class="btn-delete" style="width:120px;">Yes, Remove</button>
+        <button onclick="closeConfirmModal()" style="padding:8px 16px; border:1px solid #ccc; background:white; border-radius:6px; cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzceoQxXuB0msDTADshj8_egw1QoCSPVw_OmE9MzZoGwxQcDo_6kuYO1k_Tl5rk1ove/exec";
+    let pendingFileIds = [];
+
+    window.onload = loadGallery;
+
+    async function loadGallery() {
+      const status = document.getElementById('status');
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = "";
+      status.innerText = "Loading gallery images...";
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success" && data.files.length > 0) {
+          status.innerText = "";
+          data.files.forEach(file => {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.className = 'select-chk';
+            chk.dataset.id = file.id;
+
+            const imgBox = document.createElement('div');
+            imgBox.className = 'img-box';
+
+            if (file.mimeType && file.mimeType.includes("video")) {
+              const video = document.createElement('video');
+              video.src = file.url;
+              imgBox.appendChild(video);
+            } else {
+              const img = document.createElement('img');
+              img.src = file.url;
+              imgBox.appendChild(img);
+            }
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'btn-delete';
+            delBtn.innerText = '🗑️ Remove';
+            delBtn.onclick = () => confirmRemoveSingle(file.id);
+
+            card.appendChild(chk);
+            card.appendChild(imgBox);
+            card.appendChild(delBtn);
+            grid.appendChild(card);
+          });
+        } else {
+          status.innerText = "No photos currently found in the gallery.";
+        }
+      } catch (err) {
+        status.innerText = "Error loading images.";
+      }
+    }
+
+    function confirmRemoveSingle(fileId) {
+      pendingFileIds = [fileId];
+      document.getElementById('confirmMsg').innerText = "Are you sure you want to remove this file from the public gallery?";
+      document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function confirmRemoveMultiple() {
+      const selected = document.querySelectorAll('.select-chk:checked');
+      if (selected.length === 0) {
+        alert("Please select at least one photo using the checkboxes.");
+        return;
+      }
+      pendingFileIds = Array.from(selected).map(chk => chk.dataset.id);
+      document.getElementById('confirmMsg').innerText = `Are you sure you want to remove ${pendingFileIds.length} selected item(s) from public view?`;
+      document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').style.display = 'none';
+      pendingFileIds = [];
+    }
+
+    async function executeRemoval() {
+      document.getElementById('confirmModal').style.display = 'none';
+      document.getElementById('status').innerText = "Removing item(s)...";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "delete", fileId: pendingFileIds })
+        });
+        const result = await response.json();
+        if (result.status === "success") {
+          loadGallery();
+        } else {
+          alert("Could not remove file(s).");
+        }
+      } catch (err) {
+        alert("Error connecting to server.");
+      }
+    }
+  </script>
+</body>
+</html>
