@@ -1796,7 +1796,7 @@
   let galleryFadeTimer = null;
   let thumbsInitialized = false;
 
-  function startGalleryAutoSlide(delayMs = 5000) {
+  function startGalleryAutoSlide(delayMs = 3000) {
     stopGalleryAutoSlide();
     if (galleryImages.length <= 1 || document.hidden) return;
     galleryTimer = setInterval(() => {
@@ -1816,7 +1816,7 @@
   function pauseGalleryTemporarily(pauseMs = 8000) {
     stopGalleryAutoSlide();
     clearTimeout(galleryPauseTimer);
-    galleryPauseTimer = setTimeout(() => startGalleryAutoSlide(5000), pauseMs);
+    galleryPauseTimer = setTimeout(() => startGalleryAutoSlide(3000), pauseMs);
   }
 
   function buildThumbnailsOnce() {
@@ -1902,7 +1902,7 @@
     } catch (_) {}
     buildThumbnailsOnce();
     goToSlide(0, false);
-    startGalleryAutoSlide(5000);
+    startGalleryAutoSlide(3000);
   }
 
   function moveSlide(step) {
@@ -1933,7 +1933,7 @@
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopGalleryAutoSlide();
-    else if (!document.getElementById("lightboxModal").classList.contains("open")) startGalleryAutoSlide(5000);
+    else if (!document.getElementById("lightboxModal").classList.contains("open")) startGalleryAutoSlide(3000);
   });
 
   loadDriveGallery();
