@@ -1460,7 +1460,7 @@
 
 
 
-  /* GALLERY - SEAMLESS FILM STRIP */
+  /* GALLERY - SEAMLESS FILM STRIP (AUTO-FIT) */
 
   .gallery-divider {
 
@@ -1488,7 +1488,7 @@
 
     overflow: hidden;
 
-    background: var(--sage-soft);
+    background: #F4F1EA;
 
     cursor: pointer;
 
@@ -1502,8 +1502,6 @@
 
     height: 100%;
 
-    width: max-content;
-
     will-change: transform;
 
   }
@@ -1512,13 +1510,17 @@
 
   .film-slide {
 
-    flex: 0 0 100%;
-
-    width: 100%;
+    flex: 0 0 auto;
 
     height: 100%;
 
-    aspect-ratio: 4 / 3;
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #F4F1EA;
 
     overflow: hidden;
 
@@ -1534,7 +1536,7 @@
 
     height: 100%;
 
-    object-fit: cover;
+    object-fit: contain;
 
     display: block;
 
@@ -3626,6 +3628,20 @@
 
 
 
+  function sizeFilmSlides() {
+
+    const slideW = getSlideWidth();
+
+    document.querySelectorAll("#filmTrack .film-slide").forEach(slide => {
+
+      slide.style.width = `${slideW}px`;
+
+    });
+
+  }
+
+
+
   function buildFilmTrack() {
 
     const track = document.getElementById("filmTrack");
@@ -3707,6 +3723,8 @@
     });
 
 
+
+    sizeFilmSlides();
 
     filmOffset = currentSlide * getSlideWidth();
 
@@ -3909,6 +3927,8 @@
 
 
   window.addEventListener("resize", () => {
+
+    sizeFilmSlides();
 
     filmOffset = currentSlide * getSlideWidth();
 
