@@ -714,16 +714,30 @@ function saveUploaderForFile(fileName, guestName) {
   } catch (_) {}
 }
 
+function parseUploaderFromFileName(fileName) {
+  if (!fileName || typeof fileName !== "string") return "";
+  const idx = fileName.indexOf("__");
+  if (idx <= 0) return "";
+  return fileName.slice(0, idx).trim();
+}
+
 function getUploaderDisplayName(file) {
   const fromBackend = file && file.uploader ? String(file.uploader).trim() : "";
   if (fromBackend && fromBackend.toLowerCase() !== "anonymous") {
     return fromBackend;
   }
+
+  const fromName = parseUploaderFromFileName(file && file.name);
+  if (fromName && fromName.toLowerCase() !== "anonymous") {
+    return fromName;
+  }
+
   const stored = readStoredUploaders();
   const entry = file && file.name ? stored[file.name] : null;
   if (entry && entry.name && entry.name.trim()) {
     return entry.name.trim();
   }
+
   return "Anonymous";
 }
 
@@ -1167,5 +1181,3 @@ document.addEventListener("keydown", function(event) {
 </script>
 </body>
 </html>
-
-
