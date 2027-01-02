@@ -1819,39 +1819,60 @@
 
 
   .bottom-nav {
-
     width: 100%;
-
     background: var(--charcoal);
-
     border-radius: 999px;
-
-    padding: 7px 6px;
-
+    padding: 6px 8px;
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     box-shadow: 0 10px 28px rgba(46, 40, 37, 0.28);
-
+    gap: 2px;
   }
 
-
-
   .nav-item {
-
-    flex: 1; text-align: center; color: #FFFFFF; text-decoration: none;
-
-    font-size: 10.5px; font-weight: 500; padding: 8px 2px; border-radius: 999px;
-
-    border: none; background: transparent; cursor: pointer;
-
-    font-family: 'Montserrat', sans-serif; white-space: nowrap;
-
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 7px 2px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
     transition: background 0.2s ease, color 0.2s ease;
+  }
 
+  .nav-item svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: rgba(255, 255, 255, 0.22);
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .nav-item.seat-highlight {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--cream);
+    font-weight: 600;
   }
 
 
@@ -2904,21 +2925,72 @@
 
 
 
-    <nav class="bottom-nav" aria-label="Primary navigation">
+       <nav class="bottom-nav" aria-label="Primary navigation">
 
-      <a class="nav-item active" href="#home" onclick="closeDetailsMenu()">Home</a>
+      <!-- Home: House Icon -->
+      <a class="nav-item active" href="#home" onclick="closeDetailsMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </a>
 
-      <button type="button" class="nav-item" id="detailsNavBtn" onclick="toggleDetailsMenu(event)">Details ▾</button>
+      <!-- Details: Pen with Small Notes Icon (Submenu preserved) -->
+      <button type="button" class="nav-item" id="detailsNavBtn" onclick="toggleDetailsMenu(event)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="12" y2="13"></line>
+          <line x1="8" y1="17" x2="11" y2="17"></line>
+          <path d="M15.5 19.5l3.5-3.5-1.5-1.5-3.5 3.5V19.5h1.5z"></path>
+        </svg>
+        <span>Details ▾</span>
+      </button>
 
-      <a class="nav-item" href="#rsvp" onclick="closeDetailsMenu()">RSVP</a>
+      <!-- RSVP: Calendar Icon -->
+      <a class="nav-item" href="#rsvp" onclick="closeDetailsMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>RSVP</span>
+      </a>
 
-      <button type="button" class="nav-item seat-highlight" onclick="closeDetailsMenu(); openSeatModal()">Seat</button>
+      <!-- Seat: Chair Icon -->
+      <button type="button" class="nav-item seat-highlight" onclick="closeDetailsMenu(); openSeatModal()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"></path>
+          <path d="M5 11h14a1 1 0 0 1 1 1v3H4v-3a1 1 0 0 1 1-1z"></path>
+          <path d="M6 15v6"></path>
+          <path d="M18 15v6"></path>
+        </svg>
+        <span>Seat</span>
+      </button>
 
-      <a class="nav-item" href="#upload" onclick="closeDetailsMenu()">Upload</a>
+      <!-- Upload: Open Envelope Icon -->
+      <a class="nav-item" href="#upload" onclick="closeDetailsMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6z"></path>
+          <path d="M22 10l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"></path>
+        </svg>
+        <span>Upload</span>
+      </a>
 
-      <a class="nav-item" href="#gallery" onclick="closeDetailsMenu()">Gallery</a>
+      <!-- Gallery: Photo Icon -->
+      <a class="nav-item" href="#gallery" onclick="closeDetailsMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Gallery</span>
+      </a>
 
     </nav>
+
 
   </div>
 
