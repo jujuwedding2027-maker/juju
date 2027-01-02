@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -7,12 +7,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lora:wght@500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lora:wght@500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
   :root {
-    /* Whimsical Spring Palette (less purple, more meadow & buttercream) */
     --bg: #FBF9F4;
     --card: #FFFFFF;
     --sage: #8FA382;
@@ -20,11 +18,11 @@
     --butter: #F5EBC8;
     --blush-border: #E3D7DC;
     --powder-soft: #EDF3F7;
-    --ink: #1D1A18;          /* Crisp near-black for bold & headings */
-    --ink-strong: #2E2724;   /* Warm charcoal-black for labels & accents */
+    --ink: #1D1A18;
+    --ink-strong: #2E2724;
     --muted: #5C554F;
-    --moss-btn: #5E7359;     /* Grounded spring sage CTA */
-    --moss-deep: #3E4F3B;    /* Rich botanical button */
+    --moss-btn: #5E7359;
+    --moss-deep: #3E4F3B;
     --charcoal: #2E2825;
     --cream: #F6EBBF;
     --shadow: 0 12px 32px rgba(46, 39, 36, 0.06);
@@ -53,7 +51,7 @@
     background: var(--bg);
   }
 
-  /* FULL-SIZE CLICKABLE HERO BANNER (FADES ON SCROLL) */
+  /* FULL-SIZE CLICKABLE HERO BANNER */
   .hero {
     position: relative;
     width: 100%;
@@ -125,23 +123,22 @@
     pointer-events: none;
   }
 
- .hero-title {
-    font-family: 'Cormorant Garamond',georgia, serif;
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
     font-weight: 700;
     font-size: clamp(46px, 12vw, 66px);
     line-height: 1.05;
+    margin-bottom: 18px;
     text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
   }
-
-
 
   .hero-eyebrow.hero-married-box {
     display: block;
     width: 100%;
     font-family: 'Lora', serif;
     font-weight: 500;
-    font-size: 3.5px;
+    font-size: 20px;
     letter-spacing: 3px;
     text-transform: uppercase;
     padding: 8px 16px;
@@ -328,6 +325,7 @@
     border-radius: 12px;
     background: var(--bg);
     margin-bottom: 6px;
+    cursor: pointer;
   }
 
   .venue-name {
@@ -400,6 +398,7 @@
     border-radius: 12px;
     background: var(--bg);
     margin-bottom: 10px;
+    cursor: pointer;
   }
 
   .attire-title {
@@ -692,6 +691,44 @@
     text-decoration: underline;
   }
 
+  /* MESSAGE TO THE COUPLE */
+  .msg-card-item {
+    background: var(--bg);
+    border: 1px solid var(--blush-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  #coupleMessagesList {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  #coupleMessagesList::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #coupleMessagesList::-webkit-scrollbar-thumb {
+    background: var(--blush-border);
+    border-radius: 999px;
+  }
+
+  .msg-card-author {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .msg-card-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
   /* GALLERY */
   .gallery-divider {
     width: 42px;
@@ -809,7 +846,7 @@
   .faq-a { display: none; font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
   .faq-item.open .faq-a { display: block; }
 
-  /* STICKY 6-BUTTON BOTTOM NAV BAR WITH DETAILS SUB-MENU */
+  /* STICKY 6-BUTTON BOTTOM NAV BAR */
   .nav-wrapper {
     position: fixed;
     bottom: 14px;
@@ -868,6 +905,13 @@
     font-size: 10.5px; font-weight: 500; padding: 8px 2px; border-radius: 999px;
     border: none; background: transparent; cursor: pointer;
     font-family: 'Montserrat', sans-serif; white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-item.active {
+    background: rgba(255, 255, 255, 0.22);
+    color: var(--cream);
+    font-weight: 600;
   }
 
   .nav-item.seat-highlight {
@@ -991,7 +1035,7 @@
 </head>
 <body>
 
-  <!-- FULL-SIZE CLICKABLE HERO BANNER (FADES AWAY ON SCROLL) -->
+  <!-- FULL-SIZE CLICKABLE HERO BANNER -->
   <header id="home" class="hero" onclick="openHeroLightbox()">
     <img class="hero-bg" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Banner.jpeg" alt="Julius and Justine Engagement" />
     <div class="hero-overlay"></div>
@@ -1000,11 +1044,7 @@
     </nav>
     <div class="hero-content">
       <h1 class="hero-title">Julius &amp; Justine</h1>
-            <p class=""</p>
-                 <p class=""</p>
       <p class="hero-eyebrow hero-married-box">We're Getting Married</p>
-            <p class=""</p>
-         <p class=""</p>
       <p class="hero-date">04.08.2027</p>
     </div>
     <div class="scroll-hint">Scroll down ↓</div>
@@ -1042,7 +1082,7 @@
       </div>
     </section>
 
-    <!-- THE DETAILS (EVENT INFO) -->
+    <!-- THE DETAILS -->
     <section id="details" class="section">
       <div class="card">
         <h2 class="section-heading">The Details</h2>
@@ -1254,15 +1294,15 @@
         <h2 class="section-heading">Snap &amp; Share</h2>
         <p class="subtitle">
           Your moments are part of our story. Share the love!<br />
-         Please tag your photos &amp; videos using our official hashtag:
+          Please tag your photos &amp; videos using our official hashtag:
         </p>
 
         <button type="button" class="hashtag-pill" id="copyHashtagBtn" onclick="copyHashtag()">
           <span>#TINadhanaParaKayJulius</span>
           <span aria-hidden="true">⧉</span>
         </button>
-  <p class="subtitle">
-        Or upload your photos directly to our gallery.
+        <p class="subtitle">
+          Or upload your photos directly to our gallery.
         </p>
         <a class="btn-violet" href="https://jujuwedding2027-maker.github.io/juju/upload.html" target="_blank" rel="noopener">
           Upload Photos/Videos
@@ -1271,6 +1311,21 @@
         <a class="mod-link" href="https://jujuwedding2027-maker.github.io/juju/moderator.html" target="_blank" rel="noopener">
           Manage / Remove Uploaded Files
         </a>
+      </div>
+    </section>
+
+    <!-- MESSAGE TO THE COUPLE SECTION -->
+    <section id="messages" class="section">
+      <div class="card">
+        <p class="eyebrow-dark">Guestbook</p>
+        <h2 class="section-heading">Messages</h2>
+        <p class="subtitle">Leave a wish, advice, or sweet note for Julius &amp; Justine.</p>
+
+        <button type="button" class="btn-plum" onclick="openMessageModal()">
+          Message to the Couple
+        </button>
+
+        <div id="coupleMessagesList" style="margin-top:20px;"></div>
       </div>
     </section>
 
@@ -1292,11 +1347,34 @@
 
         <p class="gallery-caption">Tap any photo to view full size</p>
 
-        <a class="album-link" href="https://drive.google.com/drive/folders/1yqYJMOSA2pdlkLNNIkkyB_RDQrFLoMsH" target="_blank" rel="noopener">
+        <a class="album-link" href="https://fb.me/z76tTyJUNvGTrSb" target="_blank" rel="noopener">
           View Full Album &#8599;
         </a>
       </div>
     </section>
+
+      <!-- WEDDING VIDEO -->
+    <section id="video" class="section">
+      <div class="card">
+        <p class="eyebrow-dark">Our Video</p>
+        <h2 class="section-heading">Watch Our Story</h2>
+        <div style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:18px; background:#000;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/FdZlYIqhU98"
+            title="YouTube video player"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="mod-link" href="https://youtu.be/FdZlYIqhU98?si=Wsv2SXF6PG2faMDI" target="_blank" rel="noopener">
+          Watch on YouTube &#8599;
+        </a>
+      </div>
+    </section>
+
+
 
     <!-- FAQs -->
     <section id="faqs" class="section">
@@ -1348,7 +1426,7 @@
 
   </main>
 
-  <!-- STICKY 6-BUTTON BOTTOM NAVIGATION BAR WITH DETAILS SUB-MENU -->
+  <!-- STICKY 6-BUTTON BOTTOM NAV BAR -->
   <div class="nav-wrapper">
     <div id="detailsSubmenu" class="details-submenu" role="menu">
       <a class="submenu-item" href="#details" onclick="closeDetailsMenu()">Event Info</a>
@@ -1357,13 +1435,30 @@
     </div>
 
     <nav class="bottom-nav" aria-label="Primary navigation">
-      <a class="nav-item" href="#home" onclick="closeDetailsMenu()">Home</a>
-      <button type="button" class="nav-item" onclick="toggleDetailsMenu(event)">Details ▾</button>
+      <a class="nav-item active" href="#home" onclick="closeDetailsMenu()">Home</a>
+      <button type="button" class="nav-item" id="detailsNavBtn" onclick="toggleDetailsMenu(event)">Details ▾</button>
       <a class="nav-item" href="#rsvp" onclick="closeDetailsMenu()">RSVP</a>
       <button type="button" class="nav-item seat-highlight" onclick="closeDetailsMenu(); openSeatModal()">Seat</button>
       <a class="nav-item" href="#upload" onclick="closeDetailsMenu()">Upload</a>
       <a class="nav-item" href="#gallery" onclick="closeDetailsMenu()">Gallery</a>
     </nav>
+  </div>
+
+  <!-- MESSAGE TO THE COUPLE MODAL -->
+  <div id="messageModal" class="modal-overlay" onclick="if(event.target===this)closeMessageModal()">
+    <div class="seat-modal-card">
+      <button type="button" class="modal-close" onclick="closeMessageModal()">&times;</button>
+      <h3 class="seat-title" style="font-size:32px;">Leave a Message</h3>
+      <p class="seat-sub">Share your wishes for Julius &amp; Justine</p>
+
+      <label class="seat-label" for="msgName">Name</label>
+      <input type="text" id="msgName" class="seat-input" placeholder="Your name" />
+
+      <label class="seat-label" for="msgText" style="margin-top:12px;">Message</label>
+      <textarea id="msgText" class="seat-input" rows="4" placeholder="Write your message here..."></textarea>
+
+      <button type="button" class="btn-plum" onclick="saveCoupleMessage()">Save</button>
+    </div>
   </div>
 
   <!-- ALREADY CONFIRMED RSVP MODAL -->
@@ -1403,14 +1498,14 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX MODAL (FOR BANNER & GALLERY) -->
+  <!-- LIGHTBOX MODAL -->
   <div id="lightboxModal" class="modal-overlay" onclick="closeLightbox()">
     <button type="button" class="modal-close" style="color:#FFFFFF; top:18px; right:22px; font-size:32px;" onclick="closeLightbox()">&times;</button>
     <img id="lightboxImg" class="lightbox-img" src="" alt="Full size wedding photo" onclick="event.stopPropagation()" />
   </div>
 
 <script>
-  const GALLERY_DRIVE_SCRIPT_URL = "https://drive.google.com/drive/folders/1yqYJMOSA2pdlkLNNIkkyB_RDQrFLoMsH?usp=sharing";
+  const WEDDING_BACKEND_URL = "https://script.google.com/macros/s/AKfycbxDbSuWjYrDwMuvj2Cj0dWiqQ1kVTbK3XFxYBTv1qzotknVvggXbNu5aGWzS1gjd2gc/exec";
   const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqieQR8Tvlf0Kpm56DF4SxTZxIGL-Y0ttIpbMwJYgdk6xXi_R4KY7lnk_wt53ah70/exec";
   const SEAT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzL_oMdYSJJL0FXghWfn949qjXjRayhNiK6PqkWyRsUs5lVBW1AkZnZY34DFpcbRkQ/exec";
   const BANNER_URL = "https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/Banner.jpeg";
@@ -1427,17 +1522,52 @@
     if (!e.target.closest(".nav-wrapper")) closeDetailsMenu();
   });
 
+  // Hero fade + Bottom nav scroll highlight
   const heroEl = document.getElementById("home");
+  const navMap = [
+    { id: "home", selector: 'a[href="#home"]' },
+    { id: "details", selector: '#detailsNavBtn' },
+    { id: "attire", selector: '#detailsNavBtn' },
+    { id: "entourage", selector: '#detailsNavBtn' },
+    { id: "rsvp", selector: 'a[href="#rsvp"]' },
+    { id: "upload", selector: 'a[href="#upload"]' },
+    { id: "messages", selector: 'a[href="#upload"]' },
+    { id: "gallery", selector: 'a[href="#gallery"]' },
+    { id: "video", selector: 'a[href="#gallery"]' },
+    { id: "faqs", selector: 'a[href="#gallery"]' }
+  ];
+
   window.addEventListener("scroll", () => {
     const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.85));
     heroEl.style.opacity = fade;
+
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let currentId = "home";
+    navMap.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollPos) currentId = id;
+    });
+    document.querySelectorAll(".bottom-nav .nav-item").forEach(btn => btn.classList.remove("active"));
+    const activeEntry = navMap.find(item => item.id === currentId);
+    if (activeEntry) {
+      const targetBtn = document.querySelector(`.bottom-nav ${activeEntry.selector}`);
+      if (targetBtn) targetBtn.classList.add("active");
+    }
   }, { passive: true });
 
+  // Lightbox for hero, venue, and attire images
   function openHeroLightbox() {
     document.getElementById("lightboxImg").src = BANNER_URL;
     document.getElementById("lightboxModal").classList.add("open");
   }
+  document.querySelectorAll(".venue-img, .attire-img").forEach(img => {
+    img.addEventListener("click", () => {
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxModal").classList.add("open");
+    });
+  });
 
+  // Countdown
   const weddingTime = new Date("2027-04-08T15:45:00+08:00").getTime();
   function updateCountdown() {
     const diff = Math.max(0, weddingTime - Date.now());
@@ -1457,6 +1587,71 @@
     setTimeout(() => { btn.innerHTML = orig; }, 1600);
   }
 
+  // Message to the Couple (Google Sheet via message_git)
+  function openMessageModal() {
+    document.getElementById("messageModal").classList.add("open");
+  }
+  function closeMessageModal() {
+    document.getElementById("messageModal").classList.remove("open");
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+  async function loadCoupleMessages() {
+    const list = document.getElementById("coupleMessagesList");
+    try {
+      const res = await fetch(`${WEDDING_BACKEND_URL}?action=getMessages`, { cache: "no-store" });
+      const data = await res.json();
+      const saved = Array.isArray(data.messages) ? data.messages : [];
+      if (saved.length === 0) {
+        list.innerHTML = `<p style="font-size:12px; color:var(--muted); text-align:center;">Be the first to leave a message!</p>`;
+        return;
+      }
+      list.innerHTML = saved.map(m => `
+        <div class="msg-card-item">
+          <div class="msg-card-author">${escapeHtml(m.name)}</div>
+          <div class="msg-card-body">${escapeHtml(m.text)}</div>
+        </div>
+      `).join("");
+    } catch (_) {
+      list.innerHTML = `<p style="font-size:12px; color:var(--muted); text-align:center;">Unable to load messages right now.</p>`;
+    }
+  }
+  async function saveCoupleMessage() {
+    const nameEl = document.getElementById("msgName");
+    const textEl = document.getElementById("msgText");
+    const name = nameEl.value.trim();
+    const text = textEl.value.trim();
+    if (!name || !text) return;
+
+    const btn = document.querySelector("#messageModal .btn-plum");
+    btn.disabled = true;
+    btn.innerText = "Saving...";
+
+    try {
+      const url = `${WEDDING_BACKEND_URL}?action=saveMessage&name=${encodeURIComponent(name)}&text=${encodeURIComponent(text)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.success) {
+        nameEl.value = "";
+        textEl.value = "";
+        closeMessageModal();
+        loadCoupleMessages();
+      } else {
+        alert(data.message || "Could not save message.");
+      }
+    } catch (_) {
+      alert("Network error. Please try again.");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Save";
+    }
+  }
+  loadCoupleMessages();
+
+  // RSVP
   let rsvpGuestNames = [];
   let rsvpCurrentMembers = [];
 
@@ -1583,6 +1778,7 @@
       });
   }
 
+  // Gallery (Google Drive via message_git)
   let galleryImages = [
     BANNER_URL,
     "https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/logo.jpeg"
@@ -1590,13 +1786,15 @@
   let currentSlide = 0;
 
   async function loadDriveGallery() {
-    if (!GALLERY_DRIVE_SCRIPT_URL) { renderGallery(); return; }
     try {
-      const res = await fetch(GALLERY_DRIVE_SCRIPT_URL, { cache: "no-store" });
+      const res = await fetch(`${WEDDING_BACKEND_URL}?action=getGallery`, { cache: "no-store" });
       const data = await res.json();
-      const list = Array.isArray(data.images) ? data.images : (Array.isArray(data.files) ? data.files : []);
-      const urls = list.map(f => f.id ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1000` : f.url).filter(Boolean);
-      if (urls.length > 0) galleryImages = urls;
+      const list = Array.isArray(data.images) ? data.images : [];
+      const urls = list.map(f => f.url || (f.id ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1000` : "")).filter(Boolean);
+      if (urls.length > 0) {
+        galleryImages = urls;
+        currentSlide = 0;
+      }
     } catch (_) {}
     renderGallery();
   }
@@ -1638,6 +1836,7 @@
 
   loadDriveGallery();
 
+  // Find Your Seat
   let allGuests = [];
   fetch(SEAT_SCRIPT_URL)
     .then(r => r.json())
@@ -1682,6 +1881,7 @@
       closeSeatModal();
       closeLightbox();
       closeDetailsMenu();
+      closeMessageModal();
       document.getElementById("rsvpConfirmedModal").classList.remove("open");
     }
   });
