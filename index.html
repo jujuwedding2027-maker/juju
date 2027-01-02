@@ -747,12 +747,14 @@
     cursor: pointer;
   }
 
-  .slider-img {
+   .slider-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: opacity 0.35s ease;
   }
+
 
   .slider-arrow {
     position: absolute;
@@ -1778,12 +1780,38 @@
       });
   }
 
-  // Gallery (Google Drive via message_git)
+  // Gallery (Google Drive via message_git) + Auto-slide every 5s
   let galleryImages = [
     BANNER_URL,
     "https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/logo.jpeg"
   ];
   let currentSlide = 0;
+  let galleryTimer = null;
+  let galleryPauseTimer = null;
+
+  function startGalleryAutoSlide(delayMs = 5000) {
+    stopGalleryAutoSlide();
+    if (galleryImages.length <= 1) return;
+    galleryTimer = setInterval(() => {
+      if (!document.getElementById("lightboxModal").classList.contains("open")) {
+        currentSlide = (currentSlide + 1) % galleryImages.length;
+        renderGallery();
+      }
+    }, delayMs);
+  }
+
+  function stopGalleryAutoSlide() {
+    if (galleryTimer) {
+      clearInterval(galleryTimer);
+      galleryTimer = null;
+    }
+  }
+
+  function pauseGalleryTemporarily(pauseMs = 8000) {
+    stopGalleryAutoSlide();
+    clearTimeout(galleryPauseTimer);
+    galleryPauseTimer = setTimeout(() => startGalleryAutoSlide(5000), pauseMs);
+  }
 
   async function loadDriveGallery() {
     try {
@@ -1797,6 +1825,7 @@
       }
     } catch (_) {}
     renderGallery();
+    startGalleryAutoSlide(5000);
   }
 
   function renderGallery() {
@@ -1815,7 +1844,11 @@
       thumb.src = src;
       thumb.alt = `Gallery thumbnail ${i + 1}`;
       thumb.className = "thumb" + (i === currentSlide ? " active" : "");
-      thumb.onclick = () => { currentSlide = i; renderGallery(); };
+      thumb.onclick = () => {
+        currentSlide = i;
+        renderGallery();
+        pauseGalleryTemporarily(8000);
+      };
       stripEl.appendChild(thumb);
     });
   }
@@ -1823,15 +1856,28 @@
   function moveSlide(step) {
     currentSlide = (currentSlide + step + galleryImages.length) % galleryImages.length;
     renderGallery();
+    pauseGalleryTemporarily(8000);
   }
 
   function openGalleryLightbox() {
+    stopGalleryAutoSlide();
     document.getElementById("lightboxImg").src = galleryImages[currentSlide];
     document.getElementById("lightboxModal").classList.add("open");
   }
 
   function closeLightbox() {
     document.getElementById("lightboxModal").classList.remove("open");
+    startGalleryAutoSlide(5000);
+  }
+
+  const sliderFrameEl = document.querySelector(".slider-frame");
+  if (sliderFrameEl) {
+    sliderFrameEl.addEventListener("mouseenter", stopGalleryAutoSlide);
+    sliderFrameEl.addEventListener("mouseleave", () => {
+      if (!document.getElementById("lightboxModal").classList.contains("open")) {
+        startGalleryAutoSlide(5000);
+      }
+    });
   }
 
   loadDriveGallery();
