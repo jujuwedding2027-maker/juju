@@ -23,7 +23,7 @@
     }
 
     body {
-      padding: 10px;
+      padding: 10px 10px 100px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -100,6 +100,49 @@
       background: white; padding: 25px; border-radius: 12px;
       text-align: center; max-width: 400px; width: 90%;
     }
+
+    /* STICKY BOTTOM NAV BAR (HOME ONLY) */
+    .nav-wrapper {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 500px;
+      z-index: 900;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav {
+      background: #2E2825;
+      border-radius: 999px;
+      padding: 7px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(46, 40, 37, 0.28);
+    }
+
+    .nav-item {
+      text-align: center;
+      color: #F6EBBF;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-family: 'Montserrat', sans-serif;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -132,6 +175,13 @@
         <button onclick="closeConfirmModal()" style="padding:8px 16px; border:1px solid #ccc; background:white; border-radius:6px; cursor:pointer;">Cancel</button>
       </div>
     </div>
+  </div>
+
+  <!-- STICKY BOTTOM NAV BAR -->
+  <div class="nav-wrapper">
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <a class="nav-item" href="index.html">Home</a>
+    </nav>
   </div>
 
   <script>
