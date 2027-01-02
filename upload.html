@@ -112,7 +112,7 @@ body {
   flex-wrap: wrap;
   gap: 14px;
   padding-bottom: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--sand-border);
 }
 
@@ -182,43 +182,6 @@ body {
 
 #sortSelect {
   cursor: pointer;
-}
-
-/* SECTION TABS */
-
-.section-tabs {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid var(--sand-border);
-  padding-bottom: 14px;
-  margin-bottom: 24px;
-}
-
-.tab-btn {
-  border: 1px solid var(--sand-border);
-  border-radius: 0;
-  background: var(--cream);
-  padding: 10px 18px;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.tab-btn:hover {
-  background: var(--linen);
-  color: var(--espresso);
-}
-
-.tab-btn.active {
-  background: var(--sand);
-  border-color: var(--sand-dark);
-  color: var(--espresso);
-  font-weight: 600;
 }
 
 .gallery-status {
@@ -297,78 +260,32 @@ body {
   margin-top: 3px;
 }
 
-/* MESSAGES TAB SECTION */
+/* BACK TO HOME BUTTON */
 
-.messages-tab-panel {
-  display: none;
-}
-
-.messages-header {
+.back-home-wrap {
+  margin-top: 24px;
   text-align: center;
-  margin-bottom: 22px;
 }
 
-.messages-header h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.back-home-btn {
+  display: inline-block;
+  border: 1px solid var(--sand-dark);
+  background: var(--sand);
   color: var(--espresso);
-  margin: 0 0 4px;
-}
-
-.messages-header p {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.messages-list {
-  display: grid;
-  gap: 14px;
-}
-
-.message-card {
-  background: var(--cream);
-  border: 1px solid var(--sand-border);
-  padding: 18px 20px;
-}
-
-.message-body {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-style: italic;
-  color: var(--espresso);
-  line-height: 1.5;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.message-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--sand-border);
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.message-author {
+  text-decoration: none;
+  padding: 13px 28px;
+  font-family: inherit;
+  font-size: 10px;
   font-weight: 600;
-  color: var(--espresso);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.messages-empty {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 24px 10px;
+.back-home-btn:hover {
+  background: var(--sand-dark);
+  color: var(--white);
+  transform: translateY(-1px);
 }
 
 /* MODALS */
@@ -448,12 +365,6 @@ body {
   font-family: inherit;
   font-size: 13px;
   color: var(--text);
-}
-
-textarea.form-control {
-  resize: vertical;
-  min-height: 82px;
-  line-height: 1.6;
 }
 
 .form-control:focus {
@@ -748,17 +659,6 @@ textarea.form-control {
     text-align: center;
   }
 
-  .section-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tab-btn {
-    width: 100%;
-    text-align: center;
-    padding: 10px 10px;
-  }
-
   .modal-content { padding: 22px 17px; }
 }
 
@@ -781,7 +681,7 @@ textarea.form-control {
       A LOOK BACK AT THE JOYFUL MOMENTS &amp; MEMORIES SHARED BY OUR GUESTS
     </p>
     <button class="upload-main" onclick="openUploadModal()">
-      UPLOAD PHOTOS/VIDEOS &amp; OR WRITE YOUR MESSAGE
+      UPLOAD PHOTOS &amp; VIDEOS
     </button>
   </section>
 
@@ -805,7 +705,7 @@ textarea.form-control {
           id="refreshBtn"
           class="control refresh-btn"
           onclick="refreshGallery()"
-          title="Refresh photos, videos, and messages"
+          title="Refresh photos and videos"
         >
           <span class="refresh-icon" aria-hidden="true">↻</span>
           <span>Refresh</span>
@@ -820,44 +720,11 @@ textarea.form-control {
       </div>
     </div>
 
-    <!-- TAB SWITCHER -->
-    <div class="section-tabs" role="tablist">
-      <button
-        type="button"
-        id="tabMediaBtn"
-        class="tab-btn active"
-        role="tab"
-        aria-selected="true"
-        onclick="switchSectionTab('media')"
-      >Photos &amp; Videos</button>
-
-      <button
-        type="button"
-        id="tabMessagesBtn"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        onclick="switchSectionTab('messages')"
-      >Messages to the Couple</button>
-    </div>
-
-    <!-- MEDIA TAB CONTENT -->
-    <div id="mediaTabPanel">
-      <p class="gallery-status" id="galleryStatus">Loading our memories...</p>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </div>
-
-    <!-- MESSAGES TAB CONTENT -->
-    <div id="messagesTabPanel" class="messages-tab-panel">
-      <div class="messages-header">
-        <h3>Messages to the Couple</h3>
-        <p>Warm wishes and notes from family and friends.</p>
-      </div>
-      <div id="messagesList" class="messages-list"></div>
-    </div>
+    <p class="gallery-status" id="galleryStatus">Loading our memories...</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
   </section>
 
-  <!-- EDITORIAL CLOSING BAND -->
+  <!-- EDITORIAL QUOTE / CLOSING BAND -->
   <section class="closing-band">
     <div class="closing-mark">“</div>
     <p class="closing-quote">
@@ -865,6 +732,11 @@ textarea.form-control {
     </p>
     <div class="closing-credit">— JULIUS &amp; JUSTINE</div>
   </section>
+
+  <!-- BACK TO HOME BUTTON -->
+  <div class="back-home-wrap">
+    <a class="back-home-btn" href="index.html">← Back to Home</a>
+  </div>
 
 </div>
 
@@ -888,16 +760,6 @@ textarea.form-control {
         placeholder="e.g. Julius & Justine"
         maxlength="100"
       >
-    </div>
-
-    <div class="form-group">
-      <label for="guestMessage">MESSAGE TO THE COUPLE (OPTIONAL)</label>
-      <textarea
-        id="guestMessage"
-        class="form-control"
-        placeholder="Write a sweet note, wish, or memory for Julius & Justine..."
-        maxlength="600"
-      ></textarea>
     </div>
 
     <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
@@ -970,19 +832,16 @@ const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024;
 const LARGE_VIDEO_WARN_BYTES = 35 * 1024 * 1024;
 
 let cachedFiles = [];
-let cachedMessages = [];
 let selectedFiles = [];
 let isUploading = false;
-let activeTab = "media";
 
 window.addEventListener("load", loadGallery);
 
-/* DIRECT UPLOADER NAME HELPERS (NO SHEET REQUIRED) */
+/* DIRECT UPLOADER NAME HELPERS */
 
 function readStoredUploaders() {
   const combined = {};
 
-  // 1. Read from window.name (survives iframe reloads even when localStorage is blocked)
   try {
     if (window.name && window.name.startsWith("JUJU_UPLOADERS:")) {
       const parsedWin = JSON.parse(window.name.slice("JUJU_UPLOADERS:".length));
@@ -992,7 +851,6 @@ function readStoredUploaders() {
     }
   } catch (_) {}
 
-  // 2. Merge from localStorage if available
   try {
     const raw = localStorage.getItem(UPLOADER_STORAGE_KEY);
     if (raw) {
@@ -1038,38 +896,6 @@ function getUploaderDisplayName(file) {
   return "Anonymous";
 }
 
-/* TABS */
-
-function switchSectionTab(tabName) {
-  activeTab = tabName;
-
-  const isMedia = tabName === "media";
-  const tabMediaBtn = document.getElementById("tabMediaBtn");
-  const tabMessagesBtn = document.getElementById("tabMessagesBtn");
-  const mediaPanel = document.getElementById("mediaTabPanel");
-  const messagesPanel = document.getElementById("messagesTabPanel");
-  const subtitle = document.getElementById("sectionSubtitle");
-  const sortSelect = document.getElementById("sortSelect");
-
-  tabMediaBtn.classList.toggle("active", isMedia);
-  tabMediaBtn.setAttribute("aria-selected", String(isMedia));
-
-  tabMessagesBtn.classList.toggle("active", !isMedia);
-  tabMessagesBtn.setAttribute("aria-selected", String(!isMedia));
-
-  mediaPanel.style.display = isMedia ? "block" : "none";
-  messagesPanel.style.display = isMedia ? "none" : "block";
-  sortSelect.style.display = isMedia ? "inline-block" : "none";
-
-  subtitle.textContent = isMedia
-    ? "Tap any photo or video to view full size or download."
-    : "Read warm notes and wishes shared by guests.";
-
-  if (!isMedia) {
-    renderMessages();
-  }
-}
-
 async function refreshGallery() {
   const btn = document.getElementById("refreshBtn");
   btn.classList.add("is-refreshing");
@@ -1107,55 +933,6 @@ function closeLightbox() {
   document.getElementById("lightboxFallback").style.display = "none";
   document.getElementById("lightboxFallback").textContent = "";
   container.innerHTML = "";
-}
-
-/* RENDER MESSAGES TAB */
-
-function renderMessages() {
-  const container = document.getElementById("messagesList");
-  container.innerHTML = "";
-
-  if (!cachedMessages || cachedMessages.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "messages-empty";
-    empty.textContent = "No messages yet. Share a photo or write a note for Julius & Justine!";
-    container.appendChild(empty);
-    return;
-  }
-
-  cachedMessages.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "message-card";
-
-    const body = document.createElement("div");
-    body.className = "message-body";
-    body.textContent = `“${item.message}”`;
-    card.appendChild(body);
-
-    const meta = document.createElement("div");
-    meta.className = "message-meta";
-
-    const author = document.createElement("span");
-    author.className = "message-author";
-    author.textContent = "— " + (item.uploader || "Anonymous");
-    meta.appendChild(author);
-
-    if (item.date) {
-      const dateSpan = document.createElement("span");
-      const parsedDate = new Date(item.date);
-      dateSpan.textContent = isNaN(parsedDate.getTime())
-        ? String(item.date)
-        : parsedDate.toLocaleDateString("en-PH", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-          });
-      meta.appendChild(dateSpan);
-    }
-
-    card.appendChild(meta);
-    container.appendChild(card);
-  });
 }
 
 /* FILE SELECTION & SAFEGUARDS */
@@ -1214,16 +991,9 @@ function handleFileSelection(files) {
 
 function updateSubmitButtonState() {
   const button = document.getElementById("uploadBtn");
-  const hasMessage = document.getElementById("guestMessage").value.trim().length > 0;
-  const hasFiles = selectedFiles.length > 0;
-
-  button.disabled = isUploading || (!hasFiles && !hasMessage);
-  button.textContent = !hasFiles && hasMessage
-    ? "SEND MESSAGE TO THE COUPLE"
-    : "UPLOAD TO WEDDING ALBUM";
+  button.disabled = isUploading || selectedFiles.length === 0;
+  button.textContent = "UPLOAD TO WEDDING ALBUM";
 }
-
-document.getElementById("guestMessage").addEventListener("input", updateSubmitButtonState);
 
 function renderSelectedFiles() {
   const area = document.getElementById("selectedArea");
@@ -1306,7 +1076,7 @@ function formatFileSize(bytes) {
   return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
 
-/* UPLOAD + SAVE MESSAGE TO SHEET */
+/* UPLOAD */
 
 async function postJsonToScript(payload) {
   await fetch(SCRIPT_URL, {
@@ -1322,9 +1092,8 @@ async function postJsonToScript(payload) {
 async function uploadFiles() {
   const rawName = document.getElementById("guestName").value.trim();
   const guestName = rawName || "Anonymous";
-  const guestMessage = document.getElementById("guestMessage").value.trim();
 
-  if (isUploading || (selectedFiles.length === 0 && !guestMessage)) return;
+  if (isUploading || selectedFiles.length === 0) return;
 
   isUploading = true;
 
@@ -1333,14 +1102,13 @@ async function uploadFiles() {
   const progressBar = document.getElementById("progressBar");
 
   button.disabled = true;
-  button.textContent = selectedFiles.length > 0 ? "UPLOADING..." : "SENDING MESSAGE...";
+  button.textContent = "UPLOADING...";
   progressContainer.style.display = "block";
   progressBar.style.width = "0%";
   clearErrorDetails();
 
   const filesToUpload = [...selectedFiles];
   const remainingFiles = [];
-  const uploadedNames = [];
   const errorMessages = [];
   let successful = 0;
 
@@ -1363,8 +1131,7 @@ async function uploadFiles() {
         fileName: file.name,
         mimeType: file.type,
         base64: base64,
-        guestName: guestName,
-        message: guestMessage
+        guestName: guestName
       });
 
       if (rawName) {
@@ -1372,7 +1139,6 @@ async function uploadFiles() {
       }
 
       successful++;
-      uploadedNames.push(file.name);
     } catch (error) {
       console.error("Upload error:", file.name, error);
       remainingFiles.push(file);
@@ -1382,28 +1148,8 @@ async function uploadFiles() {
       errorMessages.push(`${file.name}: ${reason}`);
     }
 
-    const totalSteps = filesToUpload.length + (guestMessage ? 1 : 0);
-    const percent = Math.round(((i + 1) / totalSteps) * 100);
+    const percent = Math.round(((i + 1) / filesToUpload.length) * 100);
     progressBar.style.width = percent + "%";
-  }
-
-  // Save the message once to the "message" sheet tab
-  let messageSaved = true;
-  if (guestMessage) {
-    showUploadStatus("Saving your message to Julius & Justine...");
-    try {
-      await postJsonToScript({
-        action: "saveMessage",
-        guestName: guestName,
-        message: guestMessage,
-        fileSummary: uploadedNames.join(", ")
-      });
-      progressBar.style.width = "100%";
-    } catch (err) {
-      console.error("Message save error:", err);
-      messageSaved = false;
-      errorMessages.push(`Message to couple: ${err.message || "Could not save message."}`);
-    }
   }
 
   isUploading = false;
@@ -1411,29 +1157,19 @@ async function uploadFiles() {
   renderSelectedFiles();
 
   if (errorMessages.length === 0) {
-    if (messageSaved) {
-      document.getElementById("guestMessage").value = "";
-    }
-    const successText = filesToUpload.length > 0
-      ? `All ${successful} file(s) uploaded successfully!`
-      : "Your message has been sent to Julius & Justine!";
-    showUploadStatus(successText);
+    showUploadStatus(`All ${successful} file(s) uploaded successfully!`);
     setTimeout(() => {
       document.getElementById("uploadModal").style.display = "none";
       resetUploadForm();
       loadGallery();
     }, 1800);
   } else {
-    if (messageSaved && guestMessage) {
-      document.getElementById("guestMessage").value = "";
-      updateSubmitButtonState();
-    }
     showUploadStatus(
       `${successful} of ${filesToUpload.length} uploaded. ${errorMessages.length} issue(s) occurred — remaining items are ready to retry.`,
       true
     );
     showErrorDetails(errorMessages);
-    if (successful > 0 || messageSaved) {
+    if (successful > 0) {
       loadGallery();
     }
   }
@@ -1468,7 +1204,6 @@ function escapeHtml(str) {
 function resetUploadForm() {
   selectedFiles = [];
   document.getElementById("guestName").value = "";
-  document.getElementById("guestMessage").value = "";
   document.getElementById("fileInput").value = "";
   document.getElementById("uploadStatus").textContent = "";
   clearErrorDetails();
@@ -1493,7 +1228,7 @@ function convertFileToBase64(file) {
   });
 }
 
-/* LOAD GALLERY & MESSAGES */
+/* LOAD GALLERY */
 
 async function loadGallery() {
   const status = document.getElementById("galleryStatus");
@@ -1511,11 +1246,7 @@ async function loadGallery() {
         ...file,
         uploader: getUploaderDisplayName(file)
       }));
-      cachedMessages = Array.isArray(data.messages) ? data.messages : [];
       renderGallery();
-      if (activeTab === "messages") {
-        renderMessages();
-      }
     } else {
       throw new Error("Unexpected gallery response.");
     }
