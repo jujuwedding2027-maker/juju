@@ -7,7 +7,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Lora:wght@500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
 <style>
@@ -119,50 +118,44 @@
   .hero-content {
     position: relative;
     z-index: 2;
+    width: 100%;
+    max-width: 720px;
     padding: 0 24px;
     pointer-events: none;
   }
 
-   /* We're Getting Married (Lora Medium, 14px) */
-  .hero-eyebrow {
-    font-family: 'Lora', serif;
-    font-weight: 500;
-    font-size: 14px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    margin: 12px 0;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Horizontal box/lines sa gitna ng "We're Getting Married" */
-  .hero-married-box {
-    display: inline-block;
-    border-top: 1px solid rgba(255, 255, 255, 0.85);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
-    padding: 6px 20px;
-    margin: 12px 0 14px;
-  }
-
-  /* 04.08.2027 (Montserrat, 16px) */
-  .hero-date {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    letter-spacing: 4px;
-    margin-top: 4px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Julius & Justine (Lobster Two, 48px) */
   .hero-title {
     font-family: 'Lobster Two', cursive;
     font-style: normal;
     font-weight: 700;
     font-size: 48px;
     line-height: 1.1;
+    margin-bottom: 22px;
     text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
   }
 
+  .hero-eyebrow.hero-married-box {
+    display: block;
+    width: 100%;
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    margin: 0 auto 22px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-date {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    margin-top: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
 
   .scroll-hint {
     position: absolute;
@@ -1003,12 +996,11 @@
     <nav class="top-nav">
       <img class="logo-circle" src="https://raw.githubusercontent.com/jujuwedding2027-maker/juju/main/logo.jpeg" alt="JJ Monogram" />
     </nav>
-       <div class="hero-content">
+    <div class="hero-content">
       <h1 class="hero-title">Julius &amp; Justine</h1>
       <p class="hero-eyebrow hero-married-box">We're Getting Married</p>
       <p class="hero-date">04.08.2027</p>
     </div>
-
     <div class="scroll-hint">Scroll down ↓</div>
   </header>
 
@@ -1240,8 +1232,7 @@
           <div class="deadline-date">March 21, 2027</div>
           <p>Only guests with confirmed RSVPs can be accommodated at the celebration. Responses not received before the deadline will be considered declined,</p>
           <p style="font-weight:600; letter-spacing:0.6px; text-transform:uppercase; color:var(--ink); margin-top:6px;">Strictly No Plus-Ones</p>
-	<p>Thank you for understanding</p>
-
+          <p>Thank you for understanding</p>
         </div>
 
         <button type="button" class="btn-soft" onclick="openSeatModal()">
